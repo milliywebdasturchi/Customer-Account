@@ -1,0 +1,365 @@
+[
+  {
+    "id": "scenario-1",
+    "name": "Новый запрос",
+    "shortName": "1. Новый запрос",
+    "description": "Запрос принят, идёт поиск товаров. Выбрано 0 из 10, счёта нет.",
+    "requestStatus": "sourcing",
+    "paymentId": "pm-s1",
+    "selectedProducts": [],
+    "offerStage": "matched",
+    "invoiceAvailable": false,
+    "timeline": [
+      {
+        "stageId": "st-01",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-02",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-03",
+        "status": "current",
+        "date": "2026-12-02",
+        "note": "Запросы отправлены поставщикам, ожидаем ответы."
+      },
+      {
+        "stageId": "st-04",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-05",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-06",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-07",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-08",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-09",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-10",
+        "status": "upcoming",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "scenario-2",
+    "name": "Подбор товаров",
+    "shortName": "2. Подбор товаров",
+    "description": "Подобрано 9 из 10 позиций, итоговая сумма пока неизвестна.",
+    "requestStatus": "selecting",
+    "paymentId": "pm-s2",
+    "selectedProducts": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09"
+    ],
+    "offerStage": "matched",
+    "invoiceAvailable": false,
+    "timeline": [
+      {
+        "stageId": "st-01",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-02",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-03",
+        "status": "done",
+        "date": "2026-12-02"
+      },
+      {
+        "stageId": "st-04",
+        "status": "current",
+        "date": "2026-12-05",
+        "note": "Подобрано 9 из 10 позиций. Ожидает подбора: ИБП 1000 ВА."
+      },
+      {
+        "stageId": "st-05",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-06",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-07",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-08",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-09",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-10",
+        "status": "upcoming",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "scenario-3",
+    "name": "Счёт готов",
+    "shortName": "3. Счёт готов",
+    "description": "Все 10 позиций подобраны, счёт выставлен и ждёт оплаты.",
+    "requestStatus": "invoice_issued",
+    "paymentId": "pm-s3",
+    "selectedProducts": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09",
+      "prd-10"
+    ],
+    "offerStage": "confirmed",
+    "invoiceAvailable": true,
+    "timeline": [
+      {
+        "stageId": "st-01",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-02",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-03",
+        "status": "done",
+        "date": "2026-12-02"
+      },
+      {
+        "stageId": "st-04",
+        "status": "done",
+        "date": "2026-12-05"
+      },
+      {
+        "stageId": "st-05",
+        "status": "done",
+        "date": "2026-12-09"
+      },
+      {
+        "stageId": "st-06",
+        "status": "done",
+        "date": "2026-12-10"
+      },
+      {
+        "stageId": "st-07",
+        "status": "current",
+        "date": "2026-12-10",
+        "note": "Счёт INV-2026-00418 ожидает оплаты до 17 декабря 2026 г."
+      },
+      {
+        "stageId": "st-08",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-09",
+        "status": "upcoming",
+        "date": null
+      },
+      {
+        "stageId": "st-10",
+        "status": "upcoming",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "scenario-4",
+    "name": "Оплата подтверждена",
+    "shortName": "4. Оплата подтверждена",
+    "description": "Платёж получен, заказ выполняется.",
+    "requestStatus": "in_progress",
+    "paymentId": "pm-s4",
+    "selectedProducts": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09",
+      "prd-10"
+    ],
+    "offerStage": "confirmed",
+    "invoiceAvailable": true,
+    "timeline": [
+      {
+        "stageId": "st-01",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-02",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-03",
+        "status": "done",
+        "date": "2026-12-02"
+      },
+      {
+        "stageId": "st-04",
+        "status": "done",
+        "date": "2026-12-05"
+      },
+      {
+        "stageId": "st-05",
+        "status": "done",
+        "date": "2026-12-09"
+      },
+      {
+        "stageId": "st-06",
+        "status": "done",
+        "date": "2026-12-10"
+      },
+      {
+        "stageId": "st-07",
+        "status": "done",
+        "date": "2026-12-10"
+      },
+      {
+        "stageId": "st-08",
+        "status": "done",
+        "date": "2026-12-13"
+      },
+      {
+        "stageId": "st-09",
+        "status": "current",
+        "date": "2026-12-14",
+        "note": "Товары отгружаются поставщиками."
+      },
+      {
+        "stageId": "st-10",
+        "status": "upcoming",
+        "date": null
+      }
+    ]
+  },
+  {
+    "id": "scenario-5",
+    "name": "Заказ завершён",
+    "shortName": "5. Заказ завершён",
+    "description": "Товары доставлены, заказ закрыт, оплата подтверждена.",
+    "requestStatus": "completed",
+    "paymentId": "pm-s5",
+    "selectedProducts": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09",
+      "prd-10"
+    ],
+    "offerStage": "confirmed",
+    "invoiceAvailable": true,
+    "timeline": [
+      {
+        "stageId": "st-01",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-02",
+        "status": "done",
+        "date": "2026-12-01"
+      },
+      {
+        "stageId": "st-03",
+        "status": "done",
+        "date": "2026-12-02"
+      },
+      {
+        "stageId": "st-04",
+        "status": "done",
+        "date": "2026-12-05"
+      },
+      {
+        "stageId": "st-05",
+        "status": "done",
+        "date": "2026-12-09"
+      },
+      {
+        "stageId": "st-06",
+        "status": "done",
+        "date": "2026-12-10"
+      },
+      {
+        "stageId": "st-07",
+        "status": "done",
+        "date": "2026-12-10"
+      },
+      {
+        "stageId": "st-08",
+        "status": "done",
+        "date": "2026-12-13"
+      },
+      {
+        "stageId": "st-09",
+        "status": "done",
+        "date": "2026-12-14"
+      },
+      {
+        "stageId": "st-10",
+        "status": "done",
+        "date": "2026-12-19",
+        "note": "Все товары доставлены 19 декабря 2026 г."
+      }
+    ]
+  }
+]

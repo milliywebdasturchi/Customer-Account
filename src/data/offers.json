@@ -1,0 +1,12 @@
+[
+  { "productId": "prd-01", "supplierName": "Bharat Display Traders", "supplierProductName": "Монитор LED 23.8\" FHD IPS, 75 Гц", "unitPrice": 9450, "deliveryDate": "2026-12-17" },
+  { "productId": "prd-02", "supplierName": "KeyPoint Electronics", "supplierProductName": "Клавиатура беспроводная 2.4 ГГц, RU/EN", "unitPrice": 1250, "deliveryDate": "2026-12-17" },
+  { "productId": "prd-03", "supplierName": "KeyPoint Electronics", "supplierProductName": "Мышь беспроводная оптическая 1600 DPI", "unitPrice": 480, "deliveryDate": "2026-12-17" },
+  { "productId": "prd-04", "supplierName": "Deccan IT Components", "supplierProductName": "USB-C док-станция 8-в-1 (HDMI, LAN, USB 3.0)", "unitPrice": 2149, "deliveryDate": "2026-12-18" },
+  { "productId": "prd-05", "supplierName": "Paper Hub India", "supplierProductName": "Бумага А4 80 г/м², пачка 500 л.", "unitPrice": 285, "deliveryDate": "2026-12-16" },
+  { "productId": "prd-06", "supplierName": "PrintWorks Distribution", "supplierProductName": "Картридж лазерный совместимый CE505A (05A)", "unitPrice": 3188, "deliveryDate": "2026-12-18" },
+  { "productId": "prd-07", "supplierName": "Ergo Furnishings Co.", "supplierProductName": "Кресло офисное эргономичное, сетчатая спинка", "unitPrice": 6850, "deliveryDate": "2026-12-19" },
+  { "productId": "prd-08", "supplierName": "Lumina Lighting", "supplierProductName": "Лампа настольная LED, 3 режима яркости", "unitPrice": 1120, "deliveryDate": "2026-12-17" },
+  { "productId": "prd-09", "supplierName": "Deccan IT Components", "supplierProductName": "Флеш-накопитель USB 3.0, 64 ГБ", "unitPrice": 380, "deliveryDate": "2026-12-16" },
+  { "productId": "prd-10", "supplierName": "PowerSafe Systems", "supplierProductName": "ИБП линейно-интерактивный 1000 ВА, rack 2U", "unitPrice": 4200, "deliveryDate": "2026-12-19" }
+]

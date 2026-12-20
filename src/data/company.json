@@ -1,0 +1,16 @@
+{
+  "name": "TradeLine Supply",
+  "tagline": "Оптовые закупки для бизнеса",
+  "email": "support@tradeline-supply.example",
+  "phone": "+91 22 5550 0142",
+  "workingHours": "Пн–Пт, 10:00–18:00 (IST)",
+  "manager": "Мира Дешпанде",
+  "address": "Mumbai, Maharashtra, India (демо-адрес)",
+  "bank": {
+    "name": "Demo Bank of India",
+    "accountName": "TradeLine Supply Pvt Ltd",
+    "account": "0000 1234 5678 9000",
+    "ifsc": "DEMO0000001",
+    "upi": "tradeline@demobank"
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "req-001",
+    "number": "REQ-2026-0173",
+    "createdAt": "2026-12-01",
+    "customerId": "cus-001",
+    "payerId": "pay-001",
+    "currency": "INR"
+  }
+]
