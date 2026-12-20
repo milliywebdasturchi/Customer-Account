@@ -12,8 +12,8 @@ export function RequestSummary({ view }: { view: OrderView }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs text-slate-500">Номер заявки</p>
-          <p className="text-xl font-bold text-navy-900">{view.request.number}</p>
-          <p className="mt-0.5 text-sm text-slate-500">Создана {formatDate(view.request.createdAt)}</p>
+          <p className="text-xl font-bold text-navy-900">№{view.request.number}</p>
+          {view.request.createdAt && <p className="mt-0.5 text-sm text-slate-500">Создана {formatDate(view.request.createdAt)}</p>}
         </div>
         <div className="flex flex-col items-start gap-2 sm:items-end">
           <div className="flex items-center gap-2 text-xs text-slate-500">Заявка <RequestStatusBadge status={view.requestStatus} /></div>

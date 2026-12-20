@@ -1,0 +1,39 @@
+[
+  {
+    "id": "inv-1",
+    "number": "DEMO-853933",
+    "file": "materials/invoice-demo.pdf",
+    "fileMatchesStatus": "awaiting",
+    "productIds": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09"
+    ],
+    "note": "Счёт выставлен на 9 подобранных позиций. Позиция 10 ожидает подбора и в счёт не включена."
+  },
+  {
+    "id": "inv-2",
+    "number": "DEMO-853933-2",
+    "file": null,
+    "fileMatchesStatus": null,
+    "productIds": [
+      "prd-01",
+      "prd-02",
+      "prd-03",
+      "prd-04",
+      "prd-05",
+      "prd-06",
+      "prd-07",
+      "prd-08",
+      "prd-09",
+      "prd-10"
+    ],
+    "note": "Счёт переоформлен после подбора позиции 10 (модельные данные)."
+  }
+]

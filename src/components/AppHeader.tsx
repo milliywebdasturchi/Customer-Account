@@ -22,7 +22,7 @@ export function AppHeader({ company, customer, requestNumber, onHelp }: {
           <p className="truncate text-xs text-slate-500">Кабинет покупателя</p>
         </div>
         <div className="mx-auto hidden rounded-lg bg-slate-100 px-3 py-1.5 text-xs md:block">
-          <span className="text-slate-500">Заявка </span>
+          <span className="text-slate-500">Заявка №</span>
           <span className="font-semibold text-navy-900">{requestNumber}</span>
         </div>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
@@ -32,7 +32,7 @@ export function AppHeader({ company, customer, requestNumber, onHelp }: {
             </span>
             <div className="leading-tight">
               <p className="max-w-48 truncate text-sm font-medium text-slate-800">{customer.company}</p>
-              <p className="text-xs text-slate-500">{customer.name}</p>
+              <p className="text-xs text-slate-500">Покупатель</p>
             </div>
           </div>
           <Button variant="secondary" icon={CircleHelp} onClick={onHelp} aria-haspopup="dialog">

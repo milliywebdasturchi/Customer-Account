@@ -1,4 +1,4 @@
-import type { InvoiceDocument } from '../types'
+import type { InvoiceDocument, InvoiceSource } from '../types'
 import type { PdfFonts } from './invoicePdf'
 
 /* ---------- Загрузка шрифтов и скачивание (только браузер) ---------- */
@@ -29,10 +29,26 @@ export function loadFonts(): Promise<PdfFonts> {
   return fontsPromise
 }
 
-/** Генерирует PDF и запускает скачивание файла с именем, равным номеру счёта. */
-export async function downloadInvoicePdf(inv: InvoiceDocument): Promise<void> {
+function saveBlob(blob: Blob, fileName: string) {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/** Скачивает счёт: готовый учебный PDF из материалов (если совпадает статус оплаты) либо PDF, сгенерированный jsPDF. */
+export async function downloadInvoice(source: InvoiceSource, doc: InvoiceDocument): Promise<void> {
+  if (source.type === 'file') {
+    const res = await fetch(source.url)
+    if (!res.ok) throw new Error(`Не удалось загрузить файл счёта (${res.status}).`)
+    saveBlob(await res.blob(), doc.fileName)
+    return
+  }
   // jsPDF (~400 КБ) подгружается только при первом скачивании.
   const [{ renderInvoicePdf }, fonts] = await Promise.all([import('./invoicePdf'), loadFonts()])
-  const pdf = renderInvoicePdf(inv, fonts)
-  pdf.save(inv.fileName)
+  renderInvoicePdf(doc, fonts).save(doc.fileName)
 }

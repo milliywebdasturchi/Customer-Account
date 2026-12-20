@@ -46,7 +46,7 @@ export default function App() {
           activeId={order.scenarioId}
           onSelect={order.selectScenario}
           paymentStatus={view.payment.status}
-          canChangePayment={view.totals.isFinal && view.scenario.invoiceAvailable}
+          canChangePayment={view.paymentEditable}
           onPaymentChange={order.setPaymentOverride}
         />
       )}

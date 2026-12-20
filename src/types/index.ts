@@ -1,6 +1,6 @@
-/** Доменные типы. Все сущности связаны между собой по id (см. src/data). */
+/** Доменные типы. Все сущности связаны между собой по id (см. src/data). Деньги — в копейках (целые числа). */
 
-export type Currency = 'INR'
+export type Currency = 'RUB'
 
 /** Статус заявки (этап обработки). НЕ зависит от статуса оплаты. */
 export type RequestStatus = 'sourcing' | 'selecting' | 'invoice_issued' | 'in_progress' | 'completed'
@@ -14,30 +14,31 @@ export type TimelineStatus = 'done' | 'current' | 'upcoming'
 
 export interface Customer {
   id: string
-  name: string
   company: string
   email: string
-  phone: string
   address: string
 }
 
 export interface Payer {
   id: string
   name: string
-  taxId: string
+  inn: string
+  kpp: string
   address: string
+  email: string
 }
 
 export interface Request {
   id: string
   number: string
-  createdAt: string
+  /** В учебных данных даты нет — не выдумываем. */
+  createdAt: string | null
   customerId: string
   payerId: string
   currency: Currency
 }
 
-/** Позиция, запрошенная покупателем. Цена и поставщик здесь НЕ хранятся. */
+/** Позиция, запрошенная покупателем. Цена и артикул здесь НЕ хранятся. */
 export interface RequestedProduct {
   id: string
   requestId: string
@@ -49,20 +50,33 @@ export interface RequestedProduct {
 /** Предложение поставщика по запрошенной позиции (productId -> RequestedProduct.id). */
 export interface SupplierOffer {
   productId: string
-  supplierName: string
   supplierProductName: string
+  sku: string
+  /** Цена за единицу, копейки. */
   unitPrice: number
-  deliveryDate: string
+  shippingEta: string
+  /** Верхняя граница срока в рабочих днях — для определения самой долгой отгрузки. */
+  etaDays: number
+  /** true — данные придуманы для демонстрации (в материалах задания их нет). */
+  modelled: boolean
 }
 
 export interface Payment {
   id: string
   status: PaymentStatus
-  invoiceNumber: string | null
-  invoiceDate: string | null
-  dueDate: string | null
-  /** Сумма, оплаченная покупателем (целые рупии). */
+  /** Оплачено, копейки. */
   paidAmount: number
+}
+
+export interface InvoiceRecord {
+  id: string
+  number: string
+  /** Путь к готовому учебному PDF (относительно корня сайта) либо null — тогда PDF генерируется. */
+  file: string | null
+  /** Статус оплаты, который напечатан в готовом PDF (файл можно отдавать только при совпадении). */
+  fileMatchesStatus: PaymentStatus | null
+  productIds: string[]
+  note: string
 }
 
 export interface TimelineStageDef {
@@ -87,10 +101,10 @@ export interface DemoScenario {
   description: string
   requestStatus: RequestStatus
   paymentId: string
+  invoiceId: string | null
   selectedProducts: string[]
-  /** Статус выбранных позиций: подобран поставщиком или подтверждён. */
+  /** Статус выбранных позиций: подобрана поставщиком или подтверждена. */
   offerStage: 'matched' | 'confirmed'
-  invoiceAvailable: boolean
   timeline: TimelineEntry[]
 }
 
@@ -98,11 +112,6 @@ export interface Company {
   name: string
   tagline: string
   email: string
-  phone: string
-  workingHours: string
-  manager: string
-  address: string
-  bank: { name: string; accountName: string; account: string; ifsc: string; upi: string }
 }
 
 /* ---------- Модели представления (результат доменной логики) ---------- */
@@ -115,11 +124,12 @@ export interface ProductRow {
   unit: string
   status: ProductStatus
   offer: {
-    supplierName: string
     supplierProductName: string
+    sku: string
     unitPrice: number
     totalPrice: number
-    deliveryDate: string
+    shippingEta: string
+    modelled: boolean
   } | null
   /** Название у поставщика отличается от запрошенного. */
   namesDiffer: boolean
@@ -130,11 +140,12 @@ export interface OrderTotals {
   totalCount: number
   selectedCount: number
   pendingCount: number
-  /** Сумма выбранных позиций; null, если выбрано 0 позиций. */
+  /** Сумма подобранных позиций; null, если подобрано 0 позиций. */
   selectedAmount: number | null
   isFinal: boolean
   finalAmount: number | null
-  expectedDelivery: string | null
+  /** Самый долгий срок отгрузки среди подобранных позиций. */
+  longestEta: string | null
 }
 
 export interface TimelineStep {
@@ -150,9 +161,7 @@ export interface TimelineStep {
 export interface PaymentView {
   status: PaymentStatus
   invoiceNumber: string | null
-  invoiceDate: string | null
-  dueDate: string | null
-  /** К оплате; null, пока итоговая сумма не определена. */
+  /** К оплате по счёту; null, если счёта нет. */
   amountDue: number | null
   paidAmount: number
   balance: number | null
@@ -165,11 +174,18 @@ export interface NextAction {
   text: string
 }
 
+export type InvoiceSource = { type: 'file'; url: string } | { type: 'generated' }
+
 export interface InvoiceAvailability {
   available: boolean
   /** Причина недоступности (для пользователя). */
   reason: string | null
   fileName: string | null
+  number: string | null
+  note: string | null
+  includedCount: number
+  totalCount: number
+  source: InvoiceSource | null
 }
 
 export interface OrderView {
@@ -181,17 +197,21 @@ export interface OrderView {
   requestStatus: RequestStatus
   timeline: TimelineStep[]
   products: ProductRow[]
+  /** Позиции, не вошедшие в счёт (если счёт выставлен не на все позиции). */
+  excludedFromInvoice: ProductRow[]
   totals: OrderTotals
   payment: PaymentView
   invoice: InvoiceAvailability
+  /** В сценарии счёт выставлен — тогда имеет смысл менять статус оплаты. */
+  paymentEditable: boolean
   nextAction: NextAction
 }
 
 export interface InvoiceLine {
   index: number
   name: string
+  sku: string
   requestedName: string | null
-  supplierName: string
   quantity: number
   unit: string
   unitPrice: number
@@ -202,12 +222,13 @@ export interface InvoiceLine {
 export interface InvoiceDocument {
   company: Company
   invoiceNumber: string
-  invoiceDate: string
-  dueDate: string
   requestNumber: string
   customer: Customer
   payer: Payer
   lines: InvoiceLine[]
+  /** Позиции заявки, не включённые в счёт. */
+  excluded: { index: number; name: string; quantity: number; unit: string }[]
+  note: string
   currency: Currency
   totalAmount: number
   paymentStatus: PaymentStatus

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, PackageSearch } from 'lucide-react'
 import type { OrderTotals, ProductRow } from '../types'
-import { formatDate, formatMoney, formatNumber } from '../domain/format'
+import { formatMoney, formatNumber } from '../domain/format'
 import { ProductStatusBadge } from './StatusBadges'
 import { Card, cn } from './ui'
 
@@ -37,12 +37,12 @@ function DesktopTable({ rows, currency }: { rows: ProductRow[]; currency: OrderT
             <th scope="col" className={th}>№</th>
             <th scope="col" className={th}>Запрошено покупателем</th>
             <th scope="col" className={th}>Предложение поставщика</th>
-            <th scope="col" className={th}>Поставщик</th>
+            <th scope="col" className={th}>Артикул</th>
             <th scope="col" className={cn(th, 'text-right')}>Кол-во</th>
             <th scope="col" className={th}>Ед.</th>
             <th scope="col" className={cn(th, 'text-right')}>Цена за ед.</th>
             <th scope="col" className={cn(th, 'text-right')}>Сумма</th>
-            <th scope="col" className={th}>Доставка</th>
+            <th scope="col" className={th}>Отгрузка</th>
             <th scope="col" className={th}>Статус</th>
           </tr>
         </thead>
@@ -51,13 +51,13 @@ function DesktopTable({ rows, currency }: { rows: ProductRow[]; currency: OrderT
             <tr key={p.id} className={cn('align-top', !p.offer && 'bg-amber-50/40')}>
               <td className="px-3 py-3 text-slate-500">{p.index}</td>
               <td className="max-w-[220px] px-3 py-3 text-slate-800">{p.originalName}</td>
-              <td className="max-w-[240px] px-3 py-3"><OfferName p={p} /></td>
-              <td className="px-3 py-3 text-slate-700">{p.offer?.supplierName ?? <span className="text-slate-400">—</span>}</td>
+              <td className="max-w-[260px] px-3 py-3"><OfferName p={p} /></td>
+              <td className="px-3 py-3 text-slate-700">{p.offer ? <span className="font-mono text-xs">{p.offer.sku}</span> : <span className="text-slate-400">—</span>}</td>
               <td className="px-3 py-3 text-right tabular-nums">{formatNumber(p.quantity)}</td>
               <td className="px-3 py-3 text-slate-600">{p.unit}</td>
               <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums">{p.offer ? formatMoney(p.offer.unitPrice, currency) : PENDING_PRICE}</td>
               <td className="whitespace-nowrap px-3 py-3 text-right font-semibold tabular-nums text-navy-900">{p.offer ? formatMoney(p.offer.totalPrice, currency) : PENDING_PRICE}</td>
-              <td className="whitespace-nowrap px-3 py-3 text-slate-700">{p.offer ? formatDate(p.offer.deliveryDate) : <span className="text-slate-400">Уточняется</span>}</td>
+              <td className="min-w-[130px] px-3 py-3 text-slate-700">{p.offer ? p.offer.shippingEta : <span className="text-slate-400">Уточняется</span>}</td>
               <td className="px-3 py-3 pr-4"><ProductStatusBadge status={p.status} /></td>
             </tr>
           ))}
@@ -83,7 +83,7 @@ function MobileCards({ rows, currency }: { rows: ProductRow[]; currency: OrderTo
           <div>
             <p className="text-xs text-slate-500">Предложение поставщика</p>
             <OfferName p={p} />
-            {p.offer && <p className="mt-1 pl-6 text-xs text-slate-500">{p.offer.supplierName}</p>}
+            {p.offer && <p className="mt-1 pl-6 text-xs text-slate-500">Артикул: {p.offer.sku}</p>}
           </div>
           <div className="flex items-end justify-between gap-3 rounded-lg bg-slate-50 px-3 py-2">
             <div className="text-xs text-slate-500">
@@ -94,7 +94,7 @@ function MobileCards({ rows, currency }: { rows: ProductRow[]; currency: OrderTo
               {p.offer ? formatMoney(p.offer.totalPrice, currency) : PENDING_PRICE}
             </div>
           </div>
-          <p className="text-xs text-slate-500">Доставка: <span className="text-slate-800">{p.offer ? formatDate(p.offer.deliveryDate) : 'уточняется'}</span></p>
+          <p className="text-xs text-slate-500">Отгрузка: <span className="text-slate-800">{p.offer ? p.offer.shippingEta : 'уточняется'}</span></p>
         </li>
       ))}
     </ul>

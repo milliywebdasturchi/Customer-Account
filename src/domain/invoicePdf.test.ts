@@ -4,14 +4,21 @@ import { buildInvoiceDocument, buildOrderView } from './order'
 import { renderInvoicePdf } from '../services/invoicePdf'
 
 const b64 = (f: string) => readFileSync(`public/fonts/${f}`).toString('base64')
+const fonts = () => ({ regular: b64('DejaVuSans.ttf'), bold: b64('DejaVuSans-Bold.ttf') })
 
-describe('PDF счёта', () => {
-  it('генерируется валидный PDF из данных интерфейса', () => {
-    const doc = buildInvoiceDocument(buildOrderView('scenario-3'))!
-    const pdf = renderInvoicePdf(doc, { regular: b64('DejaVuSans.ttf'), bold: b64('DejaVuSans-Bold.ttf') })
-    const bytes = Buffer.from(pdf.output('arraybuffer'))
+describe('PDF счёта (jsPDF)', () => {
+  it.each([
+    ['scenario-2', 'confirmed' as const, 'DEMO-853933'],
+    ['scenario-3', null, 'DEMO-853933-2'],
+  ])('%s: генерируется валидный PDF из данных интерфейса', (sc, override, number) => {
+    const doc = buildInvoiceDocument(buildOrderView(sc, override))!
+    expect(doc.invoiceNumber).toBe(number)
+    const bytes = Buffer.from(renderInvoicePdf(doc, fonts()).output('arraybuffer'))
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-')
     expect(bytes.length).toBeGreaterThan(10_000)
-    if (process.env.PDF_OUT) { mkdirSync(process.env.PDF_OUT, { recursive: true }); writeFileSync(`${process.env.PDF_OUT}/${doc.fileName}`, bytes) }
+    if (process.env.PDF_OUT) {
+      mkdirSync(process.env.PDF_OUT, { recursive: true })
+      writeFileSync(`${process.env.PDF_OUT}/gen-${sc}.pdf`, bytes)
+    }
   })
 })

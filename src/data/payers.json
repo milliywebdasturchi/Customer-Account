@@ -1,8 +1,10 @@
 [
   {
     "id": "pay-001",
-    "name": "Sunrise Retail Finance Pvt Ltd",
-    "taxId": "GSTIN 29DEMO0000A1Z5 (демо)",
-    "address": "3rd Floor, MG Road Business Park, Bengaluru, Karnataka 560001, India"
+    "name": "ООО Учебный покупатель",
+    "inn": "0000000000",
+    "kpp": "000000000",
+    "address": "Учебный адрес, дом 0",
+    "email": "buyer@example.com"
   }
 ]

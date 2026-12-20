@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { AlertCircle, Download, FileText, Loader2 } from 'lucide-react'
-import type { InvoiceDocument, OrderView } from '../types'
+import { AlertCircle, Download, FileText, Info, Loader2 } from 'lucide-react'
 import { buildInvoiceDocument } from '../domain/order'
-import { downloadInvoicePdf } from '../services/downloadInvoice'
+import { downloadInvoice } from '../services/downloadInvoice'
+import type { OrderView } from '../types'
 import { Button, Card } from './ui'
 
 export function InvoiceCard({ view }: { view: OrderView }) {
@@ -14,9 +14,9 @@ export function InvoiceCard({ view }: { view: OrderView }) {
     setError(null)
     setBusy(true)
     try {
-      const doc: InvoiceDocument | null = buildInvoiceDocument(view)
-      if (!doc) throw new Error('Счёт недоступен для текущего состояния заявки.')
-      await downloadInvoicePdf(doc)
+      const doc = buildInvoiceDocument(view)
+      if (!doc || !invoice.source) throw new Error('Счёт недоступен для текущего состояния заявки.')
+      await downloadInvoice(invoice.source, doc)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Не удалось сформировать PDF.')
     } finally {
@@ -28,13 +28,22 @@ export function InvoiceCard({ view }: { view: OrderView }) {
     <Card title="Счёт на оплату" icon={FileText}>
       {invoice.available ? (
         <>
-          <p className="text-sm text-slate-600">Счёт <span className="font-semibold text-navy-900">{view.payment.invoiceNumber}</span> готов. Файл: <span className="font-mono text-xs">{invoice.fileName}</span></p>
+          <p className="text-sm text-slate-600">
+            Счёт <span className="font-semibold text-navy-900">{invoice.number}</span> · позиций в счёте: {invoice.includedCount} из {invoice.totalCount}
+          </p>
+          {invoice.note && (
+            <p className="mt-2 flex gap-2 rounded-lg bg-navy-50 px-3 py-2 text-xs text-navy-800">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+              {invoice.note}
+            </p>
+          )}
+          <p className="mt-2 text-xs text-slate-500">Файл: <span className="font-mono">{invoice.fileName}</span></p>
         </>
       ) : (
         <p className="text-sm text-slate-600">{invoice.reason}</p>
       )}
       <Button className="mt-4 w-full" icon={busy ? Loader2 : Download} disabled={!invoice.available || busy} onClick={download} aria-busy={busy}>
-        {busy ? 'Формируем PDF…' : 'Скачать счёт (PDF)'}
+        {busy ? 'Готовим PDF…' : 'Скачать счёт (PDF)'}
       </Button>
       {error && (
         <p role="alert" className="mt-3 flex gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">

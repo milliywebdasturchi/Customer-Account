@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { buildOrderView, scenarios } from '../domain/order'
+import { DEFAULT_SCENARIO_ID, buildOrderView, scenarios } from '../domain/order'
 import type { OrderView, PaymentStatus } from '../types'
 
 const PARAM = 'scenario'
@@ -8,7 +8,7 @@ const PARAM = 'scenario'
 function readInitialScenario(): string {
   const n = new URLSearchParams(window.location.search).get(PARAM)
   const id = n ? `scenario-${n}` : ''
-  return scenarios.some((s) => s.id === id) ? id : scenarios[0].id
+  return scenarios.some((s) => s.id === id) ? id : DEFAULT_SCENARIO_ID
 }
 
 function writeScenario(id: string) {
@@ -50,6 +50,6 @@ export function useOrder(): UseOrder {
   return {
     view, error, scenarioId, paymentOverride, selectScenario,
     setPaymentOverride: setOverride,
-    retry: () => { setScenarioId(scenarios[0].id); setOverride(null); setAttempt((a) => a + 1) },
+    retry: () => { setScenarioId(DEFAULT_SCENARIO_ID); setOverride(null); setAttempt((a) => a + 1) },
   }
 }

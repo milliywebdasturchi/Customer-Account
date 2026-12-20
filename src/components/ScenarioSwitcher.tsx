@@ -50,7 +50,7 @@ export function ScenarioSwitcher({ scenarios, activeId, onSelect, paymentStatus,
                 <option key={st} value={st}>{PAYMENT_STATUS[st].label}</option>
               ))}
             </select>
-            {!canChangePayment && <span className="text-[11px] text-amber-300">Доступно, когда подобраны все товары (сценарии 3–5).</span>}
+            {!canChangePayment && <span className="text-[11px] text-amber-300">Доступно, когда выставлен счёт (сценарии 2–5).</span>}
           </label>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { Truck } from 'lucide-react'
 import type { OrderTotals } from '../types'
-import { formatDate, formatMoney } from '../domain/format'
+import { formatMoney } from '../domain/format'
 import { Badge, Card, DefRow, cn } from './ui'
 
 export const PRELIMINARY_NOTE = 'Общая стоимость предварительная. Итоговая сумма может измениться после подбора оставшегося товара.'
@@ -39,8 +39,8 @@ export function OrderTotalCard({ totals }: { totals: OrderTotals }) {
         <DefRow label="Итоговая стоимость" strong>
           {totals.finalAmount !== null ? money(totals.finalAmount) : <span className="font-medium text-amber-700">Пока не определена</span>}
         </DefRow>
-        <DefRow label={<span className="inline-flex items-center gap-1"><Truck className="h-3.5 w-3.5" aria-hidden />Доставка до</span>}>
-          {totals.expectedDelivery ? formatDate(totals.expectedDelivery) : <span className="text-slate-500">Уточняется</span>}
+        <DefRow label={<span className="inline-flex items-center gap-1"><Truck className="h-3.5 w-3.5" aria-hidden />Отгрузка</span>}>
+          {totals.longestEta ?? <span className="text-slate-500">Уточняется</span>}
         </DefRow>
       </dl>
 

@@ -1,12 +1,12 @@
 [
-  { "id": "st-01", "title": "Запрос отправлен", "description": "Вы отправили заявку на подбор товаров.", "currentTone": "info" },
-  { "id": "st-02", "title": "Запрос принят", "description": "Менеджер принял заявку в работу.", "currentTone": "info" },
+  { "id": "st-01", "title": "Заявка отправлена", "description": "Вы отправили заявку на подбор товаров.", "currentTone": "info" },
+  { "id": "st-02", "title": "Заявка принята", "description": "Менеджер принял заявку в работу.", "currentTone": "info" },
   { "id": "st-03", "title": "Поиск товаров у поставщиков", "description": "Запрашиваем предложения у поставщиков.", "currentTone": "info" },
-  { "id": "st-04", "title": "Подбор товаров", "description": "Выбираем лучшие предложения по каждой позиции.", "currentTone": "info" },
+  { "id": "st-04", "title": "Подбор товаров", "description": "Выбираем предложения по каждой позиции.", "currentTone": "info" },
   { "id": "st-05", "title": "Коммерческое предложение готово", "description": "Все позиции подобраны, предложение сформировано.", "currentTone": "info" },
   { "id": "st-06", "title": "Счёт подготовлен", "description": "Счёт на оплату выставлен и доступен для скачивания.", "currentTone": "info" },
-  { "id": "st-07", "title": "Ожидается оплата", "description": "Оплатите счёт в срок, чтобы запустить исполнение.", "currentTone": "attention" },
-  { "id": "st-08", "title": "Оплата подтверждена", "description": "Платёж получен и подтверждён бухгалтерией.", "currentTone": "info" },
+  { "id": "st-07", "title": "Ожидается оплата", "description": "Оплатите счёт, чтобы запустить исполнение.", "currentTone": "attention" },
+  { "id": "st-08", "title": "Оплата подтверждена", "description": "Платёж получен и подтверждён.", "currentTone": "info" },
   { "id": "st-09", "title": "Заказ выполняется", "description": "Поставщики отгружают товары, идёт доставка.", "currentTone": "info" },
-  { "id": "st-10", "title": "Заказ завершён", "description": "Все товары доставлены по адресу.", "currentTone": "info" }
+  { "id": "st-10", "title": "Заказ завершён", "description": "Все товары доставлены.", "currentTone": "info" }
 ]

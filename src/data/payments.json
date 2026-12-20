@@ -1,7 +1,27 @@
 [
-  { "id": "pm-s1", "status": "not_issued", "invoiceNumber": null, "invoiceDate": null, "dueDate": null, "paidAmount": 0 },
-  { "id": "pm-s2", "status": "not_issued", "invoiceNumber": null, "invoiceDate": null, "dueDate": null, "paidAmount": 0 },
-  { "id": "pm-s3", "status": "awaiting", "invoiceNumber": "INV-2026-00418", "invoiceDate": "2026-12-10", "dueDate": "2026-12-17", "paidAmount": 0 },
-  { "id": "pm-s4", "status": "confirmed", "invoiceNumber": "INV-2026-00418", "invoiceDate": "2026-12-10", "dueDate": "2026-12-17", "paidAmount": 140186 },
-  { "id": "pm-s5", "status": "confirmed", "invoiceNumber": "INV-2026-00418", "invoiceDate": "2026-12-10", "dueDate": "2026-12-17", "paidAmount": 140186 }
+  {
+    "id": "pm-s1",
+    "status": "not_issued",
+    "paidAmount": 0
+  },
+  {
+    "id": "pm-s2",
+    "status": "awaiting",
+    "paidAmount": 0
+  },
+  {
+    "id": "pm-s3",
+    "status": "awaiting",
+    "paidAmount": 0
+  },
+  {
+    "id": "pm-s4",
+    "status": "confirmed",
+    "paidAmount": 13746600
+  },
+  {
+    "id": "pm-s5",
+    "status": "confirmed",
+    "paidAmount": 13746600
+  }
 ]

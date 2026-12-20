@@ -1,12 +1,72 @@
 [
-  { "id": "prd-01", "requestId": "req-001", "originalName": "Монитор 24 дюйма, Full HD, IPS", "quantity": 4, "unit": "шт" },
-  { "id": "prd-02", "requestId": "req-001", "originalName": "Беспроводная клавиатура (русская раскладка)", "quantity": 10, "unit": "шт" },
-  { "id": "prd-03", "requestId": "req-001", "originalName": "Компьютерная мышь беспроводная", "quantity": 10, "unit": "шт" },
-  { "id": "prd-04", "requestId": "req-001", "originalName": "Док-станция для ноутбука USB-C", "quantity": 2, "unit": "шт" },
-  { "id": "prd-05", "requestId": "req-001", "originalName": "Бумага офисная А4, 80 г/м², 500 листов", "quantity": 50, "unit": "уп" },
-  { "id": "prd-06", "requestId": "req-001", "originalName": "Тонер-картридж для лазерного принтера HP 05A", "quantity": 6, "unit": "шт" },
-  { "id": "prd-07", "requestId": "req-001", "originalName": "Офисное кресло с регулируемой спинкой", "quantity": 3, "unit": "шт" },
-  { "id": "prd-08", "requestId": "req-001", "originalName": "Настольная светодиодная лампа с регулировкой яркости", "quantity": 8, "unit": "шт" },
-  { "id": "prd-09", "requestId": "req-001", "originalName": "USB-флеш-накопитель 64 ГБ", "quantity": 25, "unit": "шт" },
-  { "id": "prd-10", "requestId": "req-001", "originalName": "Источник бесперебойного питания 1000 ВА для серверной стойки", "quantity": 2, "unit": "шт" }
+  {
+    "id": "prd-01",
+    "requestId": "req-001",
+    "originalName": "Труба НПВХ для наружной канализации SN4 Ду110, 3 м",
+    "quantity": 8,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-02",
+    "requestId": "req-001",
+    "originalName": "Труба НПВХ SN4 Ду110, 2 м",
+    "quantity": 32,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-03",
+    "requestId": "req-001",
+    "originalName": "Отвод DN110 45°",
+    "quantity": 12,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-04",
+    "requestId": "req-001",
+    "originalName": "Отвод DN110 87°",
+    "quantity": 10,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-05",
+    "requestId": "req-001",
+    "originalName": "Тройник DN110 45°",
+    "quantity": 6,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-06",
+    "requestId": "req-001",
+    "originalName": "Муфта DN110",
+    "quantity": 14,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-07",
+    "requestId": "req-001",
+    "originalName": "Заглушка DN110",
+    "quantity": 8,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-08",
+    "requestId": "req-001",
+    "originalName": "Труба DN160, 3 м",
+    "quantity": 10,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-09",
+    "requestId": "req-001",
+    "originalName": "Клапан обратный DN110",
+    "quantity": 2,
+    "unit": "шт."
+  },
+  {
+    "id": "prd-10",
+    "requestId": "req-001",
+    "originalName": "Тройник DN160/110 45°",
+    "quantity": 4,
+    "unit": "шт."
+  }
 ]
